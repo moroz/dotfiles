@@ -94,5 +94,11 @@
     }
   },
   "tui": "fullscreen",
-  "theme": "dark-daltonized"
+  "theme": "dark-daltonized",
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Posting a staging claim to Slack: mcp__claude_ai_Slack__slack_send_message to channel C05BL3YMR1C (#engineering-team), not in a thread, whose message is exactly \"Using staging <service>\" with <service> one word naming a service (core, call-flow, dashboard, call pipeline, knowledge-base, ...), and nothing else in the message. This is the team convention for locking the shared staging environment and is sanctioned by the user; any other text, channel or thread is not covered by this rule."
+    ]
+  }
 }
