@@ -109,7 +109,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -587,7 +587,7 @@ require('lazy').setup({
           return nil
         else
           return {
-            timeout_ms = 500,
+            timeout_ms = 2000,
             lsp_format = 'fallback',
           }
         end
@@ -617,8 +617,7 @@ require('lazy').setup({
         javascriptreact = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
         typescript = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
         typescriptreact = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
-        markdown = { 'oxfmt', stop_after_first = true },
-        astro = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
+        astro = { 'prettierd', 'prettier', stop_after_first = true },
         svelte = { 'prettierd', 'prettier', stop_after_first = true },
         html = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
         terraform = { 'terraform_fmt', stop_after_first = true },

@@ -38,7 +38,9 @@
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
     "network": {
-      "allowedDomains": ["*"],
+      "allowedDomains": [
+        "*"
+      ],
       "allowAllUnixSockets": true
     },
     "filesystem": {
@@ -84,7 +86,12 @@
         }
       ]
     },
-    "excludedCommands": ["git", "jj", "gh", "ssh"]
+    "excludedCommands": [
+      "git",
+      "jj",
+      "gh",
+      "ssh"
+    ]
   },
   "syntaxHighlightingDisabled": true,
   "effortLevel": "medium",
