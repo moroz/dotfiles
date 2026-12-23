@@ -24,6 +24,13 @@ mkdir -p ~/.claude
 [[ -L $HOME/.claude/CLAUDE.md ]] || ln -s $HOME/.dotfiles/CLAUDE.md $HOME/.claude/CLAUDE.md
 [[ -L $HOME/.claude/settings.json ]] || ln -s $HOME/.dotfiles/claude/settings.json $HOME/.claude/settings.json
 
+# Codex and agy (Antigravity CLI) read the same global instructions as Claude.
+# An existing AGENTS.md is left alone.
+mkdir -p ~/.codex ~/.gemini
+for dir in .codex .gemini; do
+  [[ -e $HOME/$dir/AGENTS.md || -L $HOME/$dir/AGENTS.md ]] || ln -s $HOME/.dotfiles/CLAUDE.md $HOME/$dir/AGENTS.md
+done
+
 mkdir -p ~/.config/mise
 [[ -L $HOME/.config/mise/config.toml ]] || ln -s $HOME/.dotfiles/mise.config.toml $HOME/.config/mise/config.toml
 

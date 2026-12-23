@@ -9,6 +9,11 @@ not at the end):
 
 > 🤖 Bleep blop. I am a clanker.
 
+Every message that carries that line also ends with a signature naming the
+model that wrote it, as `Yours truly, $MODEL $VERSION`, e.g.:
+
+> Yours truly, Claude Sonnet 5.6
+
 This does not apply to code, commits, PRs, or files written to a git
 repository — only to messages/documents sent or published through a tool on
 my behalf to a shared or external system.
