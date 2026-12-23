@@ -9,10 +9,18 @@ not at the end):
 
 > 🤖 Bleep blop. I am a clanker.
 
-Every message that carries that line also ends with a signature naming the
-model that wrote it, as `Yours truly, $MODEL $VERSION`, e.g.:
+Every message that carries that line must end with a Latin sign-off.
+Use `Ex animo, ` followed by the model's full display name, including version
+and variant. Keep the name untranslated. Use the active session settings,
+falling back to `model` and `model_reasoning_effort` in `~/.codex/config.toml`
+for Codex. Render `gpt-6.3-astra` as `GPT-6.3 Astra`.
 
-> Yours truly, Claude Sonnet 5.6
+For Astra, append the reasoning effort in Latin after an em dash. Use
+`Conatus minimus` for minimal, `Conatus parvus` for low, `Conatus medius` for
+medium, `Conatus magnus` for high and `Conatus maximus` for xhigh. Omit the
+suffix if the effort is unknown. For example, at medium effort the signature is
+
+> Ex animo, GPT-6.3 Astra — Conatus medius
 
 This does not apply to code, commits, PRs, or files written to a git
 repository — only to messages/documents sent or published through a tool on
