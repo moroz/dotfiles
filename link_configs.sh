@@ -20,15 +20,24 @@ mkdir -p $HOME/.config/{fontconfig,rofi,powershell}
 [[ -L $HOME/.ideavimrc ]] || ln -s $HOME/.dotfiles/.ideavimrc $HOME/.ideavimrc
 git config --global core.excludesfile ~/.gitignore
 
-mkdir -p ~/.claude
+mkdir -p ~/.claude ~/.claude/skills
 [[ -L $HOME/.claude/CLAUDE.md ]] || ln -s $HOME/.dotfiles/CLAUDE.md $HOME/.claude/CLAUDE.md
 [[ -L $HOME/.claude/settings.json ]] || ln -s $HOME/.dotfiles/claude/settings.json $HOME/.claude/settings.json
 
 # Codex and agy (Antigravity CLI) read the same global instructions as Claude.
 # An existing AGENTS.md is left alone.
-mkdir -p ~/.codex ~/.gemini
+mkdir -p ~/.codex ~/.codex/skills ~/.gemini ~/.gemini/config/skills
 for dir in .codex .gemini; do
   [[ -e $HOME/$dir/AGENTS.md || -L $HOME/$dir/AGENTS.md ]] || ln -s $HOME/.dotfiles/CLAUDE.md $HOME/$dir/AGENTS.md
+done
+
+# Link shared skills across Claude Code, Codex, and Antigravity CLI.
+for skill_dir in "$HOME/.dotfiles/claude/skills"/*/; do
+  [[ -d "$skill_dir" ]] || continue
+  skill_name=$(basename "$skill_dir")
+  for target_dir in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.gemini/config/skills"; do
+    [[ -e "$target_dir/$skill_name" || -L "$target_dir/$skill_name" ]] || ln -s "${skill_dir%/}" "$target_dir/$skill_name"
+  done
 done
 
 mkdir -p ~/.config/mise
